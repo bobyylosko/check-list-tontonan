@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marvel Watch Order — Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0A0C;
+    --panel:#151519;
+    --panel2:#1D1D23;
+    --line:#2A2A32;
+    --red:#ED1D24;
+    --red-dim:#7a1013;
+    --gold:#F2B705;
+    --text:#EDEDEF;
+    --text-dim:#9A9AA3;
+    --green:#2ECC71;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--ink);color:var(--text);font-family:'Inter',sans-serif;}
+  body{padding-bottom:60px;}
+
+  .halftone{
+    height:6px;
+    background-image:radial-gradient(circle, var(--red) 1.4px, transparent 1.6px);
+    background-size:8px 8px;
+    opacity:.55;
+  }
+
+  header.top{
+    position:sticky; top:0; z-index:20;
+    background:linear-gradient(180deg, var(--ink) 80%, transparent);
+    padding:16px 16px 10px;
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(6px);
+  }
+  .brand{
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .brand .tag{
+    background:var(--red); color:#fff; font-family:'Bebas Neue',sans-serif;
+    font-size:15px; letter-spacing:1px; padding:2px 8px; border-radius:3px;
+  }
+  h1{
+    font-family:'Bebas Neue',sans-serif; font-weight:400; letter-spacing:.5px;
+    font-size:22px; margin:8px 0 2px; line-height:1.05; color:#fff;
+  }
+  .sub{font-size:11.5px; color:var(--text-dim); letter-spacing:.4px;}
+
+  .progress-wrap{margin-top:12px;}
+  .progress-row{display:flex; justify-content:space-between; font-size:11px; color:var(--text-dim); margin-bottom:5px;}
+  .progress-bar{height:8px; border-radius:5px; background:var(--panel2); overflow:hidden; border:1px solid var(--line);}
+  .progress-fill{height:100%; background:linear-gradient(90deg, var(--red), var(--gold)); width:0%; transition:width .3s ease;}
+
+  main{padding:14px 12px 0;}
+
+  .part{
+    border:1px solid var(--line); border-radius:10px; margin-bottom:18px; overflow:hidden;
+    background:var(--panel);
+  }
+  .part-head{
+    padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px;
+    cursor:pointer; user-select:none;
+  }
+  .part-head h2{
+    font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:17px; letter-spacing:.5px; margin:0; color:#fff;
+  }
+  .part-count{font-size:11px; color:var(--text-dim); white-space:nowrap;}
+  .part-body{padding:0 14px 14px;}
+  .part-body.collapsed{display:none;}
+
+  .group-title{
+    font-family:'Bebas Neue',sans-serif; letter-spacing:1.2px; font-size:12.5px;
+    color:var(--gold); margin:14px 0 6px; padding-bottom:4px; border-bottom:1px dashed var(--line);
+  }
+  .group-title:first-child{margin-top:8px;}
+
+  ul.items{list-style:none; margin:0; padding:0;}
+  li.item{
+    display:flex; align-items:flex-start; gap:10px;
+    padding:8px 0; border-bottom:1px solid #202026;
+  }
+  li.item:last-child{border-bottom:none;}
+
+  .chk{
+    appearance:none; -webkit-appearance:none;
+    width:19px; height:19px; min-width:19px; margin-top:2px;
+    border:1.5px solid var(--text-dim); border-radius:4px; background:var(--panel2);
+    cursor:pointer; position:relative;
+  }
+  .chk:checked{background:var(--green); border-color:var(--green);}
+  .chk:checked::after{
+    content:''; position:absolute; left:5px; top:1px; width:5px; height:9px;
+    border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg);
+  }
+
+  .item-text{flex:1; font-size:13.5px; line-height:1.35;}
+  .item-text.done{color:var(--text-dim); text-decoration:line-through; text-decoration-color:#555;}
+  .item-note{display:block; font-size:11px; color:var(--text-dim); font-style:italic; margin-top:1px;}
+
+  .search-btn{
+    flex-shrink:0; display:flex; align-items:center; gap:4px;
+    background:var(--red-dim); color:#fff; border:1px solid var(--red);
+    border-radius:6px; padding:5px 8px; font-size:11px; font-weight:600;
+    text-decoration:none; white-space:nowrap; margin-top:1px;
+  }
+  .search-btn:active{background:var(--red);}
+
+  .note-box{
+    margin:10px 0 4px; padding:10px 12px; border:1px solid var(--gold); border-radius:8px;
+    background:rgba(242,183,5,.07); font-size:12px; color:#E6C86B; line-height:1.5;
+  }
+  .note-box b{color:var(--gold);}
+
+  footer{
+    text-align:center; font-size:10.5px; color:var(--text-dim); padding:18px 20px 0; line-height:1.6;
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="tag">MARVEL</span><span class="sub">CHRONOLOGICAL WATCH ORDER</span></div>
+  <h1>Checklist + Cari Alur Cerita di YouTube</h1>
+  <div class="sub">Centang tiap judul yang sudah ditonton / dicari. Tombol merah langsung buka pencarian YouTube.</div>
+  <div class="progress-wrap">
+    <div class="progress-row"><span id="progressLabel">0 / 0 selesai</span><span id="progressPct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer>Data checklist mengikuti poster "The Ultimate Marvel Chronological Watch Order".<br>Tombol pencarian membuka YouTube dengan query "alur cerita &lt;judul&gt;".</footer>
+
+<script>
+const DATA = [
+  { part:"PART 1: World War II – End of Phase 2", color:"#ED1D24", groups:[
+    { title:"World War II", items:[
+      "Captain America: The First Avenger",
+      "Agent Carter (One-Shot)",
+      "Agent Carter – Season 1",
+      "Agent Carter – Season 2",
+    ]},
+    { title:"1962", items:["X-Men: First Class"]},
+    { title:"1973", items:[
+      "X-Men: Days of Future Past (Opening Future Scene)",
+      "X-Men: Days of Future Past (1973 Storyline)",
+    ]},
+    { title:"Late 1970s", items:["X-Men Origins: Wolverine (Opening – Vietnam & 1979)"]},
+    { title:"1983", items:["X-Men: Apocalypse"]},
+    { title:"1992", items:["X-Men: Dark Phoenix"]},
+    { title:"1995", items:["Captain Marvel"]},
+    { title:"2000", items:["X-Men"]},
+    { title:"2003", items:["X2: X-Men United"]},
+    { title:"2006", items:["X-Men: The Last Stand"]},
+    { title:"2010", items:["The Wolverine (Begins with 1945 Flashback)","Iron Man"]},
+    { title:"2011", items:[
+      "Iron Man 2","The Incredible Hulk","The Consultant (One-Shot)",
+      "A Funny Thing Happened on the Way to Thor's Hammer (One-Shot)","Thor",
+    ]},
+    { title:"2012", items:["The Avengers","Item 47 (One-Shot)"]},
+    { title:"2012–2013", items:["Iron Man 3","All Hail the King (One-Shot)"]},
+    { title:"Agents of S.H.I.E.L.D.", items:["Agents of S.H.I.E.L.D. – Season 1 Episodes 1–7"]},
+    { title:"2013", items:["Thor: The Dark World"]},
+    { title:"Agents of S.H.I.E.L.D.", items:["Agents of S.H.I.E.L.D. – Season 1 Episodes 8–16"]},
+    { title:"2014", items:["Captain America: The Winter Soldier"]},
+    { title:"Agents of S.H.I.E.L.D.", items:["Agents of S.H.I.E.L.D. – Season 1 Episodes 17–22"]},
+    { title:"2014 (lanjutan)", items:[
+      "Guardians of the Galaxy","Guardians of the Galaxy Vol. 2",
+      "I Am Groot – Season 1","I Am Groot – Season 2","Daredevil – Season 1",
+    ]},
+    { title:"Agents of S.H.I.E.L.D.", items:["Agents of S.H.I.E.L.D. – Season 2 Episodes 1–19"]},
+    { title:"2015", items:["Avengers: Age of Ultron"]},
+    { title:"Agents of S.H.I.E.L.D.", items:["Agents of S.H.I.E.L.D. – Season 2 Episodes 20–22"]},
+    { title:"2015 (lanjutan)", items:["Ant-Man","Jessica Jones – Season 1"]},
+  ]},
+
+  { part:"PART 2: Age of Ultron – Endgame", color:"#B23A48", groups:[
+    { title:"Series & Film", items:[
+      "Daredevil – Season 2","Luke Cage – Season 1","Iron Fist – Season 1","The Defenders",
+      "The Punisher – Season 1","Captain America: Civil War",
+      "Black Widow (Ignore post-credit scene sampai setelah Endgame)",
+      "Black Panther","Spider-Man: Homecoming","The Punisher – Season 2",
+      "Jessica Jones – Season 2","Luke Cage – Season 2","Iron Fist – Season 2",
+      "Daredevil – Season 3","Jessica Jones – Season 3","Doctor Strange",
+      "Inhumans – Season 1","Runaways – Season 1","Cloak & Dagger – Season 1",
+      "Runaways – Season 2","Cloak & Dagger – Season 2","Runaways – Season 3",
+      "Helstrom – Season 1 (Opsional)",
+      "Thor: Ragnarok (Stop sebelum mid-credit scene jika strict)",
+    ]},
+    { title:"Agents of S.H.I.E.L.D.", items:[
+      "Agents of S.H.I.E.L.D. – Season 3","Agents of S.H.I.E.L.D. – Season 4","Agents of S.H.I.E.L.D. – Season 5",
+    ]},
+    { title:"Menuju Endgame", items:[
+      "Ant-Man and the Wasp (s/d mid-credit scene sebelum Infinity War, jika dipisah)",
+      "Avengers: Infinity War",
+      "Ant-Man and the Wasp (Mid-credit & post-credit scenes)",
+      "Captain Marvel (Post-credit scene saja jika sudah nonton di atas)",
+      "Avengers: Endgame",
+    ]},
+  ]},
+
+  { part:"PART 3: The Multiverse Saga – Beyond Endgame", color:"#2E8B57", groups:[
+    { title:"Awal Multiverse Saga", items:[
+      "Loki – Season 1","Loki – Season 2","What If...? – Season 1","What If...? – Season 2",
+      "What If...? – Season 3","WandaVision","Shang-Chi and the Legend of the Ten Rings",
+      "The Falcon and the Winter Soldier","Eternals",
+    ]},
+    { title:"Spider-Man Universes (sebelum No Way Home)", items:[
+      "Spider-Man (2002)","Spider-Man 2 (2004)","Spider-Man 3 (2007)",
+      "The Amazing Spider-Man (2012)","The Amazing Spider-Man 2 (2014)",
+    ]},
+    { title:"Sony Spider-Verse", items:[
+      "Venom (2018)","Venom: Let There Be Carnage (2021)","Morbius (2022)",
+    ]},
+    { title:"Lanjutan MCU Utama", items:[
+      "Spider-Man: Far From Home","Spider-Man: No Way Home",
+      "Doctor Strange in the Multiverse of Madness","Hawkeye","Moon Knight","Ms. Marvel",
+      "She-Hulk: Attorney at Law","Werewolf by Night","The Guardians of the Galaxy Holiday Special",
+      "Black Panther: Wakanda Forever","Ant-Man and the Wasp: Quantumania","Guardians of the Galaxy Vol. 3",
+      "Secret Invasion","The Marvels","Echo","X-Men '97 – Season 1","Agatha All Along",
+    ]},
+    { title:"Deadpool Universe", items:[
+      "Deadpool (2016)","Deadpool 2 (2018)","Deadpool & Wolverine (2024)",
+    ]},
+    { title:"Menuju Doomsday", items:[
+      "Your Friendly Neighborhood Spider-Man – Season 1 (Alternate Universe)",
+      "Daredevil: Born Again – Season 1","The Punisher: One Last Kill (2026 Special)",
+      "Captain America: Brave New World","Thunderbolts*","The Fantastic Four: First Steps",
+      "Eyes of Wakanda (Animated Series)","Ironheart (Series)",
+      "Wonder Man (Series)","Vision Quest (Series)","Marvel Zombies (Animated Series)",
+      "Spider-Man: Brand New Day (2026)","Avengers: Doomsday (2026)",
+    ]},
+    { title:"Setelah Doomsday", items:[
+      "Avengers: Secret Wars (2027)","Ghost Rider (2028)","Black Panther 3 (2028)",
+    ]},
+  ]},
+
+  { part:"Bonus: Film Marvel Non-MCU (Opsional)", color:"#8B5CF6", groups:[
+    { title:"Bonus", items:[
+      "Blade Trilogy (1998–2004)","Daredevil (2003) & Elektra (2005)","Hulk (2003)",
+      "Fantastic Four (2005)","Fantastic Four: Rise of the Silver Surfer (2007)",
+      "Ghost Rider (2007) & Ghost Rider: Spirit of Vengeance (2011)",
+      "The Punisher (1989)","The Punisher (2004)","Punisher: Dirty Laundry (Short Film)",
+      "Generation X (TV Movie)","Nick Fury: Agent of S.H.I.E.L.D. (TV Movie)",
+      "Howard the Duck (1986)","The Fantastic Four (1994) (Unreleased)",
+    ]},
+  ]},
+];
+
+function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-');}
+function cleanForSearch(title){
+  // strip trailing parenthetical notes for a cleaner search query
+  return title.replace(/\s*\([^)]*\)\s*$/,'').replace(/\*/g,'').trim();
+}
+
+const main = document.getElementById('main');
+let allCheckboxes = [];
+
+DATA.forEach((partData, pIdx) => {
+  const partEl = document.createElement('section');
+  partEl.className = 'part';
+  partEl.style.borderTopColor = partData.color;
+  partEl.style.borderTopWidth = '3px';
+
+  const head = document.createElement('div');
+  head.className = 'part-head';
+  head.innerHTML = `<h2 style="color:${partData.color}">${partData.part}</h2><span class="part-count" id="count-${pIdx}">0/0</span>`;
+  const body = document.createElement('div');
+  body.className = 'part-body';
+  body.id = `body-${pIdx}`;
+
+  partData.groups.forEach(g => {
+    const gt = document.createElement('div');
+    gt.className = 'group-title';
+    gt.textContent = g.title;
+    body.appendChild(gt);
+
+    const ul = document.createElement('ul');
+    ul.className = 'items';
+    g.items.forEach(title => {
+      const id = 'c-' + slug(title) + '-' + Math.random().toString(36).slice(2,6);
+      const li = document.createElement('li');
+      li.className = 'item';
+      const query = encodeURIComponent('alur cerita ' + cleanForSearch(title));
+      li.innerHTML = `
+        <input type="checkbox" class="chk" id="${id}">
+        <span class="item-text" id="txt-${id}">${title}</span>
+        <a class="search-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${query}">🔍 Cari</a>
+      `;
+      ul.appendChild(li);
+      allCheckboxes.push({id});
+    });
+    body.appendChild(ul);
+  });
+
+  head.addEventListener('click', () => body.classList.toggle('collapsed'));
+  partEl.appendChild(head);
+  partEl.appendChild(body);
+  main.appendChild(partEl);
+});
+
+function updateProgress(){
+  const boxes = document.querySelectorAll('.chk');
+  const total = boxes.length;
+  let done = 0;
+  boxes.forEach(b => { if(b.checked) done++; });
+  document.getElementById('progressLabel').textContent = `${done} / ${total} selesai`;
+  document.getElementById('progressPct').textContent = total ? Math.round(done/total*100)+'%' : '0%';
+  document.getElementById('progressFill').style.width = (total ? done/total*100 : 0) + '%';
+
+  DATA.forEach((partData, pIdx) => {
+    const body = document.getElementById(`body-${pIdx}`);
+    const partBoxes = body.querySelectorAll('.chk');
+    let pDone = 0;
+    partBoxes.forEach(b => { if(b.checked) pDone++; });
+    document.getElementById(`count-${pIdx}`).textContent = `${pDone}/${partBoxes.length}`;
+  });
+}
+
+async function loadState(){
+  try{
+    const res = await window.storage.get('marvel-checklist-state');
+    if(res && res.value){
+      const state = JSON.parse(res.value);
+      document.querySelectorAll('.chk').forEach(box => {
+        const key = box.nextElementSibling.textContent;
+        if(state[key]){
+          box.checked = true;
+          box.nextElementSibling.classList.add('done');
+        }
+      });
+    }
+  }catch(e){ /* no saved state yet */ }
+  updateProgress();
+}
+
+async function saveState(){
+  const state = {};
+  document.querySelectorAll('.chk').forEach(box => {
+    const key = box.nextElementSibling.textContent;
+    state[key] = box.checked;
+  });
+  try{ await window.storage.set('marvel-checklist-state', JSON.stringify(state)); }catch(e){}
+}
+
+main.addEventListener('change', (e) => {
+  if(e.target.classList.contains('chk')){
+    const txt = e.target.nextElementSibling;
+    txt.classList.toggle('done', e.target.checked);
+    updateProgress();
+    saveState();
+  }
+});
+
+loadState();
+</script>
+</body>
+</html>
